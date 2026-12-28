@@ -1,0 +1,5 @@
+asset,multiplier,first_used,last_used,used_days,nonempty_files,outright_records,invalid_trades,no_outright_trades,no_prior_leader,leader_absent,invalid_quotes,no_valid_quotes,reordered_days,contract_switches,valid_selected_trades,resets,bridged_midnights,active_10s
+BTC,5,2017-12-18,2026-05-18,2607,2620,14125598,0,0,1,0,18119,12,0,100,11930653,3045,2112,4190533
+ETH,50,2021-02-08,2026-08-28,1732,1744,8418653,0,0,1,0,18402,11,0,70,7210888,2625,1373,2664335
+SOL,500,2025-03-17,2026-05-18,360,366,644504,0,0,1,0,5799,5,0,14,563866,1854,211,231777
+XRP,50000,2025-05-19,2026-05-27,313,321,226732,0,1,1,0,1544,6,0,12,194817,2214,129,102229

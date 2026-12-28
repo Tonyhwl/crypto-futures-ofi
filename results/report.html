@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Crypto futures | Order flow imbalance</title><style>:root{font:15px/1.5 system-ui,sans-serif;color:#142a40;background:#f3f6f8}
+body{max-width:1060px;margin:0 auto;padding:38px 4% 56px}
+*{box-sizing:border-box}
+header{border-top:5px solid #077967;padding:20px 0 12px}
+small{font-weight:700;letter-spacing:.13em;color:#006a5c}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:6px 0}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:7px 0;color:#42566a}
+section{margin:16px 0;padding:22px;border:1px solid #d9e0e5;
+        border-radius:10px;background:white;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:11px 10px;text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:600;color:#526271;background:#f4f7fa}
+td{border-bottom:1px solid #e4eaef}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+tr:last-child td{border-bottom:0}
+svg{display:block;width:100%;min-width:570px;height:auto;font-size:14px;
+    font-variant-numeric:tabular-nums;fill:#263c50}
+details{margin:20px 0}
+summary{cursor:pointer;font-weight:650}
+.warn{border-left:5px solid #bb541c}
+@media print{body{padding:0;background:white}section{break-inside:avoid}}
+</style><body><header><small>CME FUTURES &nbsp; / &nbsp; TBBO</small><h1>Order flow imbalance</h1><p>Calibration &nbsp; 2025-05-19 to 2025-12-18 &nbsp; · &nbsp; 183 days<br>Evaluation &nbsp; 2025-12-19 to 2026-05-18 &nbsp; · &nbsp; 123 days</p></header><section><h2>Same-bar fit</h2><p>Regress mid-price changes on current and prior OFI using evaluation pairs.</p><svg role="img" aria-label="Same-bar R-squared" viewBox="0 0 850 170"><path d="M90.0,0 V170" stroke="#bbc9d3"/><text x="2" y="25" font-weight="650">BTC</text><rect x="90.0" y="6" rx="3" width="620.0" height="27" fill="#067969"/><text x="845" y="25" text-anchor="end">53.38%</text><text x="2" y="65" font-weight="650">ETH</text><rect x="90.0" y="46" rx="3" width="616.8587270467212" height="27" fill="#067969"/><text x="845" y="65" text-anchor="end">53.11%</text><text x="2" y="105" font-weight="650">SOL</text><rect x="90.0" y="86" rx="3" width="326.83330293313054" height="27" fill="#067969"/><text x="845" y="105" text-anchor="end">28.14%</text><text x="2" y="145" font-weight="650">XRP</text><rect x="90.0" y="126" rx="3" width="295.835765738142" height="27" fill="#067969"/><text x="845" y="145" text-anchor="end">25.47%</text></svg></section><section><h2>Next-bar forecast</h2><p>Predict the next move in basis points from prior OFI. A negative R² favours the calibration mean.</p><svg role="img" aria-label="Next-bar R-squared" viewBox="0 0 850 170"><path d="M445.0833499908985,0 V170" stroke="#bbc9d3"/><text x="2" y="25" font-weight="650">BTC</text><rect x="90.0" y="6" rx="3" width="355.0833499908985" height="27" fill="#b24a26"/><text x="845" y="25" text-anchor="end">-0.1615%</text><text x="2" y="65" font-weight="650">ETH</text><rect x="162.84049211657444" y="46" rx="3" width="282.24285787432405" height="27" fill="#b24a26"/><text x="845" y="65" text-anchor="end">-0.1284%</text><text x="2" y="105" font-weight="650">SOL</text><rect x="445.0833499908985" y="86" rx="3" width="264.9166500091015" height="27" fill="#067969"/><text x="845" y="105" text-anchor="end">0.1205%</text><text x="2" y="145" font-weight="650">XRP</text><rect x="263.37744631547173" y="126" rx="3" width="181.70590367542678" height="27" fill="#b24a26"/><text x="845" y="145" text-anchor="end">-0.0827%</text></svg><table><thead><tr><th>Asset</th><th>Model RMSE (bp)</th><th>Benchmark RMSE (bp)</th><th>Next-bar R² (95% CI)</th></tr></thead><tbody><tr><td>BTC</td><td>86.552</td><td>86.482</td><td>-0.441% to 0.138%</td></tr><tr><td>ETH</td><td>120.864</td><td>120.786</td><td>-0.861% to 0.590%</td></tr><tr><td>SOL</td><td>112.594</td><td>112.662</td><td>-0.468% to 0.686%</td></tr><tr><td>XRP</td><td>110.337</td><td>110.292</td><td>-0.713% to 0.272%</td></tr></tbody></table><p>Intervals resample whole evaluation days with the forecast model held fixed.</p></section><section><h2>Impact across markets</h2><table><thead><tr><th>Asset</th><th>Test pairs</th><th>Median min</th><th>Impact (bp)</th><th>Power [95% CI]</th><th>Spread t</th></tr></thead><tbody><tr><td>BTC</td><td>769</td><td>95.0</td><td>53.79</td><td>0.90 [0.78, 1.06]</td><td>3.99</td></tr><tr><td>ETH</td><td>673</td><td>99.0</td><td>61.10</td><td>0.70 [0.58, 0.83]</td><td>3.71</td></tr><tr><td>SOL</td><td>828</td><td>54.0</td><td>40.87</td><td>0.60 [0.46, 0.74]</td><td>1.24</td></tr><tr><td>XRP</td><td>607</td><td>50.0</td><td>41.41</td><td>0.44 [0.34, 0.60]</td><td>3.89</td></tr></tbody></table><p>Impact is the fitted move for one calibration standard deviation of OFI. Spread t tests the interaction between OFI and the previous bar’s closing spread.</p></section><section><h2>Impact by spread (bp per contract)</h2><table><thead><tr><th>Asset</th><th>Narrow</th><th>Middle</th><th>Wide</th></tr></thead><tbody><tr><td>BTC</td><td>0.48</td><td>0.51</td><td>0.63</td></tr><tr><td>ETH</td><td>0.46</td><td>0.55</td><td>0.56</td></tr><tr><td>SOL</td><td>0.67</td><td>0.97</td><td>0.98</td></tr><tr><td>XRP</td><td>0.94</td><td>1.18</td><td>2.53</td></tr></tbody></table><p>Group by prior closing spread using calibration terciles.</p></section><section><h2>Input coverage</h2><table><thead><tr><th>Asset</th><th>First date used</th><th>Last date used</th><th>Days</th><th>Trades used</th><th>Rolls</th><th>Leader absent</th></tr></thead><tbody><tr><td>BTC</td><td>2017-12-18</td><td>2026-05-18</td><td>2607</td><td>11,930,653</td><td>100</td><td>0</td></tr><tr><td>ETH</td><td>2021-02-08</td><td>2026-08-28</td><td>1732</td><td>7,210,888</td><td>70</td><td>0</td></tr><tr><td>SOL</td><td>2025-03-17</td><td>2026-05-18</td><td>360</td><td>563,866</td><td>14</td><td>0</td></tr><tr><td>XRP</td><td>2025-05-19</td><td>2026-05-27</td><td>313</td><td>194,817</td><td>12</td><td>0</td></tr></tbody></table><p>Dates follow UTC. Each day uses the previous active day’s volume leader.</p></section><details><summary>Methods and column definitions</summary><h3>Contracts</h3><p>Select the prior active UTC day&#x27;s volume leader among standard outrights.
+Break ties by nearest delivery month. The first date seeds selection.
+Skip dates where that leader is absent and update the next selection.
+Exclude invalid trades, flagged timestamps and crossed, locked or invalid
+books. Compute dollars as price times quantity times contract multiplier.</p><h3>Order flow</h3><p>Use consecutive top-of-book quotes at trade times in receive-time order.
+A bid increase adds current depth, a decrease removes prior depth and an
+unchanged bid contributes the size change. Apply the opposite signs and
+price direction to offers. Carry the book through midnight. Reset at a
+contract or instrument change and after gaps longer than 30 minutes.</p><h3>Windows</h3><p>matched uses shared active dates. full_history uses an asset&#x27;s own dates
+when they differ. Calibrate on the first 60% of dates and evaluate on the
+remainder. eth_2024 uses pre-2024 calibration with evaluation from January
+2024 through August 2026. Each split requires at least 20 dates. A fit
+requires 30 pairs.</p><h3>Bars</h3><p>Divide the median calibration day&#x27;s traded dollars by the target count.
+Use 10 as the primary target and 5 and 20 as checks. Close on the first
+whole minute reaching the threshold, then restart at zero. Drop incomplete
+bars at breaks and split boundaries. Form adjacent bar pairs within each
+continuous segment. strict_10s requires three consecutive occupied
+ten-second buckets.</p><h3>Same-bar estimates</h3><p>Regress mid-price changes on current and prior OFI with an intercept.
+same_bar_r2 refits on evaluation pairs. same_bar_fixed_r2 uses calibration
+coefficients and the calibration mean as benchmark. same_bar_bp_r2 uses
+basis points relative to the prior close. price_per_contract and
+bp_per_contract measure the current OFI coefficient. bp_per_train_sd
+scales the latter by the calibration standard deviation of OFI. Compute
+five-lag Newey-West errors within continuous blocks. Subgroup lags count
+retained rows.</p><h3>Forecasts</h3><p>next_bar_r2 predicts the next change in basis points from prior OFI and
+an intercept fitted on calibration pairs. Score as one minus the ratio
+of model to benchmark squared error. The benchmark always predicts the
+calibration mean. Keep both fixed for quarterly tests. next_bar_price_r2
+uses price changes. lag_only_refit_r2 refits on evaluation price changes.
+CSV scores are fractions. RMSE is in basis points. The 95% interval
+resamples paired daily losses 500 times with seed 42. It treats dates
+as independent, conditions on the fitted model and requires at least
+20 evaluation dates with forecasts.</p><h3>Power law</h3><p>Fit same-bar price changes to an intercept and sign(OFI) times absolute
+OFI raised to power g. Maximise R² over 0.30 to 1.30 in steps of 0.02.
+grid_edge marks boundary estimates. For the 95% interval, resample
+evaluation dates 500 times with seed 42. Require 10 distinct dates.</p><h3>Spread</h3><p>Split pairs by the previous closing spread in basis points using
+calibration terciles. The interaction regression adds the prior spread
+centred on the calibration median and its product with scaled current
+OFI to the two-flow basis point regression. spread_t is the interaction
+t-statistic. Blank fields denote unavailable or undefined estimates.
+</p></details></body></html>

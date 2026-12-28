@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 960 333" role="img" aria-labelledby="title desc">
+<title id="title">Same-bar fit and next-bar forecast scores</title>
+<desc id="desc">The bars show descriptive R². Dots show forecast R².
+Lines show 95% confidence intervals from resampling evaluation dates.</desc>
+<style>
+text { font:16px Arial, Helvetica, sans-serif; fill:#162d44 }
+.title { font-weight:700; font-size:21px }
+.asset { font-weight:700; font-size:18px }
+.value { text-anchor:end; font-size:18px; font-variant-numeric:tabular-nums }
+.tick { text-anchor:middle; font-size:15px }
+.note, .tick { fill:#53677b }
+</style>
+<rect x=".5" y=".5" width="959" height="332" rx="12"
+      fill="#fff" stroke="#d7e1e9"/>
+<text class="title" x="22" y="31">Same-bar fit</text>
+<text class="note" x="22" y="55">R² using current and previous imbalance</text>
+<path d="M489 18V315" stroke="#d7e1e9"/>
+<text class="title" x="515" y="31">Next-bar forecast</text>
+<text class="note" x="515" y="55">R² vs training mean, 95% intervals</text>
+<path d="M94.0 74V282" stroke="#dde5eb"/><text class="tick" x="94.0" y="308">0%</text>
+<path d="M528 74V282" stroke="#dde5eb"/><text class="tick" x="528" y="308">-1%</text>
+<path d="M168.5 74V282" stroke="#dde5eb"/><text class="tick" x="168.5" y="308">15%</text>
+<path d="M605 74V282" stroke="#dde5eb"/><text class="tick" x="605" y="308">-0.5%</text>
+<path d="M243.0 74V282" stroke="#dde5eb"/><text class="tick" x="243.0" y="308">30%</text>
+<path d="M682 74V282" stroke="#899bab"/><text class="tick" x="682" y="308">0%</text>
+<path d="M317.5 74V282" stroke="#dde5eb"/><text class="tick" x="317.5" y="308">45%</text>
+<path d="M759 74V282" stroke="#dde5eb"/><text class="tick" x="759" y="308">0.5%</text>
+<path d="M392.0 74V282" stroke="#dde5eb"/><text class="tick" x="392.0" y="308">60%</text>
+<path d="M836 74V282" stroke="#dde5eb"/><text class="tick" x="836" y="308">1%</text>
+<g transform="translate(0 100)">
+  <text x="22" y="6" class="asset">BTC</text>
+  <rect x="94" y="-11" width="265.11" height="22" rx="3"
+        fill="#08786b"/>
+  <text class="value" x="462" y="6">53.4%</text>
+  <path d="M614.08 0H703.29M614.08 -6v12M703.29 -6v12"
+        stroke="#4160a1" stroke-width="2.5"/>
+  <circle cx="657.12" cy="0" r="6" fill="#284c95"
+          stroke="white" stroke-width="1.5"/>
+  <text class="value" x="938" y="6">-0.162%</text>
+</g>
+<g transform="translate(0 152)">
+  <text x="22" y="6" class="asset">ETH</text>
+  <rect x="94" y="-11" width="263.76" height="22" rx="3"
+        fill="#08786b"/>
+  <text class="value" x="462" y="6">53.1%</text>
+  <path d="M549.44 0H772.84M549.44 -6v12M772.84 -6v12"
+        stroke="#4160a1" stroke-width="2.5"/>
+  <circle cx="662.23" cy="0" r="6" fill="#284c95"
+          stroke="white" stroke-width="1.5"/>
+  <text class="value" x="938" y="6">-0.128%</text>
+</g>
+<g transform="translate(0 204)">
+  <text x="22" y="6" class="asset">SOL</text>
+  <rect x="94" y="-11" width="139.75" height="22" rx="3"
+        fill="#08786b"/>
+  <text class="value" x="462" y="6">28.1%</text>
+  <path d="M609.98 0H787.59M609.98 -6v12M787.59 -6v12"
+        stroke="#4160a1" stroke-width="2.5"/>
+  <circle cx="700.56" cy="0" r="6" fill="#284c95"
+          stroke="white" stroke-width="1.5"/>
+  <text class="value" x="938" y="6">+0.121%</text>
+</g>
+<g transform="translate(0 256)">
+  <text x="22" y="6" class="asset">XRP</text>
+  <rect x="94" y="-11" width="126.50" height="22" rx="3"
+        fill="#08786b"/>
+  <text class="value" x="462" y="6">25.5%</text>
+  <path d="M572.12 0H723.94M572.12 -6v12M723.94 -6v12"
+        stroke="#4160a1" stroke-width="2.5"/>
+  <circle cx="669.27" cy="0" r="6" fill="#284c95"
+          stroke="white" stroke-width="1.5"/>
+  <text class="value" x="938" y="6">-0.083%</text>
+</g>
+</svg>

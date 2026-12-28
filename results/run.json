@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "input_sha256": "87dee0529f519d9c588efddbbc47472ef5faede1afe399d0e22bb8f0f701f30f",
+  "script_sha256": "b020f875ce6b96e7d1c7eb81c809eb7cd41883732c5dfb659e06aebff2332b8f",
+  "versions": {
+    "databento-dbn": "0.52.1",
+    "numpy": "2.4.0",
+    "zstandard": "0.25.0"
+  },
+  "python": "3.14.2",
+  "totals": {
+    "dbn_v1": 4932,
+    "dbn_v3": 119,
+    "files": 5051,
+    "records": 25407193
+  },
+  "notes": []
+}

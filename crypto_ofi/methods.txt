@@ -1,0 +1,62 @@
+Contracts
+Select the prior active UTC day's volume leader among standard outrights.
+Break ties by nearest delivery month. The first date seeds selection.
+Skip dates where that leader is absent and update the next selection.
+Exclude invalid trades, flagged timestamps and crossed, locked or invalid
+books. Compute dollars as price times quantity times contract multiplier.
+
+Order flow
+Use consecutive top-of-book quotes at trade times in receive-time order.
+A bid increase adds current depth, a decrease removes prior depth and an
+unchanged bid contributes the size change. Apply the opposite signs and
+price direction to offers. Carry the book through midnight. Reset at a
+contract or instrument change and after gaps longer than 30 minutes.
+
+Windows
+matched uses shared active dates. full_history uses an asset's own dates
+when they differ. Calibrate on the first 60% of dates and evaluate on the
+remainder. eth_2024 uses pre-2024 calibration with evaluation from January
+2024 through August 2026. Each split requires at least 20 dates. A fit
+requires 30 pairs.
+
+Bars
+Divide the median calibration day's traded dollars by the target count.
+Use 10 as the primary target and 5 and 20 as checks. Close on the first
+whole minute reaching the threshold, then restart at zero. Drop incomplete
+bars at breaks and split boundaries. Form adjacent bar pairs within each
+continuous segment. strict_10s requires three consecutive occupied
+ten-second buckets.
+
+Same-bar estimates
+Regress mid-price changes on current and prior OFI with an intercept.
+same_bar_r2 refits on evaluation pairs. same_bar_fixed_r2 uses calibration
+coefficients and the calibration mean as benchmark. same_bar_bp_r2 uses
+basis points relative to the prior close. price_per_contract and
+bp_per_contract measure the current OFI coefficient. bp_per_train_sd
+scales the latter by the calibration standard deviation of OFI. Compute
+five-lag Newey-West errors within continuous blocks. Subgroup lags count
+retained rows.
+
+Forecasts
+next_bar_r2 predicts the next change in basis points from prior OFI and
+an intercept fitted on calibration pairs. Score as one minus the ratio
+of model to benchmark squared error. The benchmark always predicts the
+calibration mean. Keep both fixed for quarterly tests. next_bar_price_r2
+uses price changes. lag_only_refit_r2 refits on evaluation price changes.
+CSV scores are fractions. RMSE is in basis points. The 95% interval
+resamples paired daily losses 500 times with seed 42. It treats dates
+as independent, conditions on the fitted model and requires at least
+20 evaluation dates with forecasts.
+
+Power law
+Fit same-bar price changes to an intercept and sign(OFI) times absolute
+OFI raised to power g. Maximise R² over 0.30 to 1.30 in steps of 0.02.
+grid_edge marks boundary estimates. For the 95% interval, resample
+evaluation dates 500 times with seed 42. Require 10 distinct dates.
+
+Spread
+Split pairs by the previous closing spread in basis points using
+calibration terciles. The interaction regression adds the prior spread
+centred on the calibration median and its product with scaled current
+OFI to the two-flow basis point regression. spread_t is the interaction
+t-statistic. Blank fields denote unavailable or undefined estimates.

@@ -1,0 +1,72 @@
+Inputs
+Daily GLBX.MDP3 files in UTC receive-time order. Standard outright contracts
+only. Exclude invalid trade prices, sizes, timestamps and flagged bad receive
+times. Select the prior observed active UTC day's volume leader, breaking
+ties by nearest delivery month. The first day seeds selection. If the prior
+leader is absent, skip the day and update the next selection. No inferred
+expiration dates. Remove crossed, locked, missing or flagged bad books.
+Notional is trade price times contracts times the asset multiplier in
+coverage.csv. All aggressor sides count toward volume.
+
+Sampling
+Compute top-of-book imbalance between successive trade snapshots. Carry
+the last quote through midnight. Reset both price and flow at a contract
+or instrument change or a gap over 30 minutes. A positive bid price move
+adds current bid depth. A negative move removes previous bid depth. A flat
+bid uses the size change. Offers use the opposite signs and price direction.
+The feed samples the book at trades. Quote changes between trades are unseen.
+
+Calibration
+Matched uses the intersection of retained UTC dates. Full history uses
+each asset's own retained dates when they differ from the intersection.
+First 60% of dates for calibration, remaining dates for evaluation.
+Where available, eth_2024 splits on 1 Jan 2024 UTC through 31 Aug 2026,
+using the revised pipeline. It is a separate historical comparison.
+A split needs at least 20 dates in each part and 30 usable pairs per fit.
+Actual pair counts and days vary by liquidity. These are retrospective
+tests. The input dates alone cannot establish an untouched holdout.
+
+Bars
+Each asset's threshold is its median active daily notional in calibration
+divided by the target count. Target 10 is primary, 5 and 20 are checks.
+Sum complete one-minute buckets through the first threshold crossing and
+restart from zero. Drop incomplete tails at breaks and sample boundaries.
+Use adjacent completed bars in the same continuous segment. The first
+complete bar supplies a previous close, flow and spread for the next bar.
+The test sample restarts bar formation. Strict 10s requires three successive
+occupied ten-second buckets without a break. This ensures that both flow
+intervals have adjacent starting observations. Compare scales separately.
+
+Measures
+same_bar_r2 is fit within evaluation data. Regress the change in mid-price
+on an intercept, current OFI and prior OFI. same_bar_fixed_r2 uses the
+coefficients frozen in calibration. Both use simultaneous information.
+same_bar_bp_r2 uses mid-price change in bp relative to the prior close.
+price_per_contract is the coefficient on current OFI in quoted price units.
+bp_per_train_sd is the current coefficient from the bp model multiplied by
+one calibration standard deviation of OFI. Standard errors use Newey-West
+with five lags within continuous blocks. Subgroup lags count retained rows.
+
+next_bar_r2 forecasts the next bp move using only an intercept and previous
+bar OFI, fitted in calibration. Score = 1 - forecast squared error divided
+by squared error from always forecasting the calibration mean. Negative
+values underperform that benchmark. next_bar_price_r2 uses price changes.
+lag_only_refit_r2 fits the lag-only price regression on evaluation rows.
+All reported R2 values are fractions in the CSV files. Forecast errors
+are in bp. For the primary target, the 95% interval resamples paired
+daily forecast and benchmark losses 500 times with seed 42, holding the
+model fixed. This treats evaluation dates as independent and excludes
+parameter uncertainty. It requires 20 distinct dates with forecasts.
+
+Power fits an intercept plus sign(OFI) times absolute OFI to exponent g
+against same-bar price changes. Search from 0.30 to 1.30 in steps of 0.02.
+A 95% interval resamples evaluation dates 500 times with seed 42. Check
+grid_edge before interpreting the estimate. Fewer than ten distinct dates
+or insufficient variation leaves the estimate blank.
+
+Spread groups use the previous close's spread in bp and the calibration
+tercile cuts. The interaction regression adds the prior spread centred
+at its calibration median, and its product with scaled current OFI, to
+the two-flow bp model. spread_t is the interaction t-statistic. Quarterly
+forecasts always keep the original calibration fit. Blank cells indicate
+insufficient data, a singular fit, or a metric outside that table's scope.
